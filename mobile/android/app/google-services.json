@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "443842808585",
+    "project_id": "qflow-2-3dd88",
+    "storage_bucket": "qflow-2-3dd88.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:443842808585:android:8453826297c35a61d4a1d8",
+        "android_client_info": {
+          "package_name": "com.qflow.registrar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsQ8YSIhNtW0b-391GYXb1W4HJmxptNdM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

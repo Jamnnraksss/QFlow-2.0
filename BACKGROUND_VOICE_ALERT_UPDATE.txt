@@ -1,0 +1,30 @@
+QFlow background voice alert update
+
+What changed:
+- Added an Expo TaskManager background notification task.
+- Added Android Text-to-Speech for queue-turn announcements.
+- Changed the server push to a high-priority data-only Expo push so Android can run the background task.
+- The background task also posts a regular local notification as a visual backup.
+- Existing foreground ticket monitoring and turn modal remain unchanged.
+
+Required install command (run inside the mobile folder):
+  npx expo install expo-task-manager expo-speech
+
+Then install/update dependencies:
+  npm install
+
+Then build a fresh Android APK. An older installed APK will not contain this feature.
+
+Suggested physical-device tests:
+1. Open QFlow, join a queue, and confirm phone alerts are enabled.
+2. Put QFlow in the background (do not force-stop it).
+3. Have staff call that exact ticket.
+4. Confirm the voice says the ticket number and assigned window, and that a notification appears.
+5. Repeat with the screen locked.
+
+Limitations:
+- Android can delay or suppress background execution because of battery saver,
+  Doze mode, manufacturer restrictions, or notification permission settings.
+- Force-stopping QFlow can prevent background delivery until the app is opened again.
+- This feature must be verified on a physical Android phone; an Expo push receipt
+  alone does not prove that speech played.

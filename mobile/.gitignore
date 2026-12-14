@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+
+.env
+.env.*
+!.env.example
+
+dist/
+.expo/
+*.log
+.DS_Store
+
+*.sql
+*.pem
+
+server/certs/
+mobile/android/app/debug.keystore

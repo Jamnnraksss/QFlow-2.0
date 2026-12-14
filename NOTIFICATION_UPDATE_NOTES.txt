@@ -1,0 +1,30 @@
+QFLOW 2.0 - NOTIFICATION UPDATE
+
+Files changed:
+- mobile/App.js
+- mobile/src/pushNotifications.js
+- server/src/index.js
+- server/src/pushNotifications.js
+- server/test/pushNotifications.test.js
+
+What changed:
+1. The manual "Enable Phone Notifications" button was removed.
+2. When an active ticket is present, the mobile app automatically requests Android notification permission if needed and registers the Expo push token with the backend.
+3. A failed registration does not block queue use. The app retries when it returns to the foreground.
+4. The backend now records whether Expo accepted a push and checks the Expo delivery receipt after approximately 15 seconds. Receipt errors are logged for diagnosis.
+5. No database schema changes are required.
+
+Validation completed in this workspace:
+- Server test suite: 34 tests passed.
+- Server JavaScript syntax check passed.
+- Mobile App.js and pushNotifications.js parsed successfully with Babel.
+- Expo config resolves the expo-notifications plugin, package com.qflow.registrar, google-services.json path, and existing EAS project ID.
+
+IMPORTANT:
+- This ZIP intentionally excludes server/.env, node_modules, .git, .expo, and generated Android build/cache folders.
+- Keep your existing server/.env file. Do not replace it with an empty file.
+- Keep the existing Firebase google-services.json and EAS credentials.
+- Copy the updated project files into a backup copy of your project first.
+- Restart the backend after replacing server/src files.
+- Rebuild and install a new Android APK to test the mobile changes. Do not expect the currently installed APK to contain these changes.
+- Physical-device notification delivery still needs to be tested after installing the new APK. Automated tests cannot verify actual FCM delivery or phone vibration.

@@ -1,0 +1,23 @@
+
+{
+  "expo": {
+    "name": "QFlow",
+    "slug": "qflow-mobile",
+    "scheme": "qflow",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.qflow.registrar",
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "5856f68d-303a-49c6-b7c9-5ffe5ab4311e"
+      }
+    }
+  }
+}
