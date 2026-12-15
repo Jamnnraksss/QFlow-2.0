@@ -421,7 +421,7 @@ app.post(
       const ticketNumber =
         `Q-${String(Number(sequence.last_number)).padStart(4, '0')}`;
 
-            const ticketId = generateTicketId();
+      const ticketId = generateTicketId();
 
       const [added] = await conn.execute(
         `INSERT INTO tickets
@@ -450,7 +450,7 @@ app.post(
       signal();
 
       res.status(201).json({
-        ticketId: added.insertId,
+        ticketId,
         ticketNumber,
         ticketDate,
         status: 'waiting',
@@ -1258,6 +1258,9 @@ app.post(
         ORDER BY ${prioritySql},t.created_at,t.id
         LIMIT 1 FOR UPDATE
       `, [counterId]);
+      
+      console.log('NEXT TICKET:', next[0]);
+console.log('TICKET ID TYPE:', typeof next[0]?.id);
 
       if (!next.length) {
         await conn.rollback();
