@@ -22,6 +22,8 @@ const ORIGIN = process.env.WEB_ORIGIN || 'http://localhost:5173';
 const allowedOrigins = ORIGIN.split(',').map(s => s.trim());
 const app = express();
 
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '16kb' }));
@@ -1258,7 +1260,7 @@ app.post(
         ORDER BY ${prioritySql},t.created_at,t.id
         LIMIT 1 FOR UPDATE
       `, [counterId]);
-      
+
       console.log('NEXT TICKET:', next[0]);
 console.log('TICKET ID TYPE:', typeof next[0]?.id);
 
