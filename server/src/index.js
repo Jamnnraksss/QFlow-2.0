@@ -147,6 +147,13 @@ function validId(value) {
 const codeHash = (token) =>
   createHash('sha256').update(token).digest('hex');
 
+function generateTicketId() {
+  const id = BigInt(`0x${randomBytes(8).toString('hex')}`)
+    & ((1n << 63n) - 1n);
+
+  return (id || 1n).toString();
+}
+
 function secureHashMatches(providedToken, storedHash) {
   if (
     typeof providedToken !== 'string' ||
@@ -414,14 +421,16 @@ app.post(
       const ticketNumber =
         `Q-${String(Number(sequence.last_number)).padStart(4, '0')}`;
 
-      // Insert the ticket with its daily number and date.
+            const ticketId = generateTicketId();
+
       const [added] = await conn.execute(
         `INSERT INTO tickets
-          (ticket_number,ticket_date,service_id,service_name_snapshot,
+          (id,ticket_number,ticket_date,service_id,service_name_snapshot,
            priority_type,priority_reason,requester_type,
            education_level,window_id,cancel_token_hash)
-         VALUES(?,?,?,?,?,?,?,?,?,?)`,
+         VALUES(?,?,?,?,?,?,?,?,?,?,?)`,
         [
+          ticketId,
           ticketNumber,
           ticketDate,
           serviceId,
