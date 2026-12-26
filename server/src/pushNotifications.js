@@ -33,7 +33,7 @@ export async function sendTurnNotification(
       data: {
         type: 'qflow_turn',
         ticketNumber: String(ticketNumber),
-        windowId: String(windowId),
+        windowId: Number(windowId),
       },
 
       priority: 'high',

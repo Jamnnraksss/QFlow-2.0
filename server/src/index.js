@@ -48,7 +48,9 @@ const db = mysql.createPool({
       }
     : undefined,
   waitForConnections: true,
-  connectionLimit: 10
+  connectionLimit: 10,
+  supportBigNumbers: true,
+  bigNumberStrings: true
 });
 
 const prioritySql = "CASE WHEN t.priority_type='Regular' THEN 1 ELSE 0 END";
@@ -143,7 +145,10 @@ function signStaffSession(account, windowId = null) {
 }
 
 function validId(value) {
-  return Number.isSafeInteger(Number(value)) && Number(value) > 0;
+  return (
+    (typeof value === 'string' && /^\d+$/.test(value) && BigInt(value) > 0n) ||
+    (typeof value === 'number' && Number.isSafeInteger(value) && value > 0)
+  );
 }
 
 const codeHash = (token) =>
