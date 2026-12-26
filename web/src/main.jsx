@@ -5,7 +5,7 @@ import { io } from 'socket.io-client';
 import './style.css';
 
 const API = (import.meta.env.VITE_API_URL ||
-  `${window.location.protocol}//${window.location.hostname}:4000`).replace(/\/+$/, '');
+  'https://qflow-2-0.onrender.com').replace(/\/+$/, '');
 
 const labels = {
   elementary: 'Elementary / Grade School',
