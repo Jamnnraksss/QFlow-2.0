@@ -578,7 +578,7 @@ app.post(
         AND status='waiting'
     `, [rows[0].id]);
 
-    if (result.affectedRows !== 1) {
+       if (result.affectedRows !== 1) {
       return failure(
         res,
         409,
@@ -638,12 +638,27 @@ app.post(
       [pushToken, rows[0].id]
     );
 
-    if (result.affectedRows !== 1) {
-      return failure(
-        res,
-        409,
-        'Turn notifications can only be registered while waiting.'
+       if (result.affectedRows !== 1) {
+      const [checkRows] = await db.execute(
+        `SELECT status, push_token
+         FROM tickets
+         WHERE id=?
+           AND ticket_date=CURRENT_DATE()
+         LIMIT 1`,
+        [rows[0].id]
       );
+
+      if (
+        !checkRows.length ||
+        checkRows[0].status !== 'waiting' ||
+        checkRows[0].push_token !== pushToken
+      ) {
+        return failure(
+          res,
+          409,
+          'Turn notifications can only be registered while waiting.'
+        );
+      }
     }
 
     res.json({ ok: true, registered: true });

@@ -333,6 +333,7 @@ export default function App() {
         await SecureStore.setItemAsync(STORAGE_KEY, JSON.stringify(updated)).catch(() => {});
         setNotificationMessage('Voice and phone alerts are enabled for this ticket.');
       } catch (e) {
+        console.error('QFLOW PUSH REGISTRATION ERROR:', e);
         if (!active) return;
         // Permission denial or a temporary connection issue must not block queue use.
         setNotificationMessage(
